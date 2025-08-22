@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labirinto dos Magos</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+</head>
+<body>
+     <!-- TELA DE MENU -->
+    <div id="menu-screen" class="screen active">
+        <h1 class="game-title">🧙‍♂️ LABIRINTO DOS MAGOS 🔮</h1>
+        <div class="menu-buttons">
+            <button class="menu-btn" onclick="startGame()">🎮 Jogar</button>
+            <button class="menu-btn" onclick="showInstructions()">📖 Instruções</button>
+            <button class="menu-btn" onclick="showCredits()">✨ Créditos</button>
+        </div>
+    </div>
+
+    <!-- TELA DE INSTRUÇÕES -->
+    <div id="instructions-screen" class="screen">
+        <h2 class="game-title">📖 INSTRUÇÕES</h2>
+        <div class="instructions">
+            <h3>🎯 OBJETIVO:</h3>
+            <p>Guie seu mago através de 5 níveis mágicos até encontrar o portal de saída ⭐</p>
+            
+            <h3>🎮 CONTROLES:</h3>
+            <p>• Use as setas do teclado, WASD ou os botões na tela</p>
+            <p>• R para reiniciar o nível</p>
+            <p>• Toque e arraste em dispositivos móveis</p>
+            
+            <h3>🏆 ELEMENTOS DO JOGO:</h3>
+            <p>🧙‍♂️ Mago (você) | ⭐ Portal de saída</p>
+            <p>🔮 Chave mágica (abre barreiras) | 🛡️ Barreira mágica</p>
+            <p>💎 Cristal de mana (pontos) | ⚡ Armadilha (causa dano)</p>
+            <p>🌀 Portal de teletransporte | 🪞 Espelho mágico</p>
+            <p>❤️ Pontos de vida (3 no total)</p>
+            
+            <h3>💡 DICAS:</h3>
+            <p>• Colete chaves para abrir barreiras</p>
+            <p>• Evite armadilhas que causam dano e penalizam movimentos</p>
+            <p>• Use portais para se teletransportar</p>
+            <p>• Espelhos mágicos oferecem poderes especiais, incluindo cura</p>
+            <p>• Você perde o jogo se ficar sem vida</p>
+        </div>
+        <div class="menu-buttons">
+            <button class="menu-btn" onclick="backToMenu()">🔙 Voltar</button>
+            <button class="menu-btn" onclick="startGame()">🎮 Jogar</button>
+        </div>
+    </div>
+
+    <!-- TELA DE JOGO -->
+    <div id="game-screen" class="screen">
+        <div class="game-container">
+            <div class="game-header">
+                <h1>🧙‍♂️ LABIRINTO DOS MAGOS 🔮</h1>
+            </div>
+
+            <div class="game-stats">
+                <div class="stat">
+                    <div>Nível</div>
+                    <div class="stat-value" id="level">1</div>
+                </div>
+                <div class="stat">
+                    <div>Movimentos</div>
+                    <div class="stat-value" id="moves">0</div>
+                </div>
+                <div class="stat">
+                    <div>Vida</div>
+                    <div class="health-bar">
+                        <div class="heart" id="heart1">❤️</div>
+                        <div class="heart" id="heart2">❤️</div>
+                        <div class="heart" id="heart3">❤️</div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div>Inventário</div>
+                    <div class="inventory">
+                        <div class="inventory-item" id="key-count">🔮 0</div>
+                        <div class="inventory-item" id="coin-count">💎 0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="maze-container">
+                <div id="grid"></div>
+            </div>
+
+            <div class="controls">
+                <div class="control-buttons">
+                    <div></div>
+                    <button class="control-btn" onclick="movePlayer('up')">▲</button>
+                    <div></div>
+                    <button class="control-btn" onclick="movePlayer('left')">◄</button>
+                    <div></div>
+                    <button class="control-btn" onclick="movePlayer('right')">►</button>
+                    <div></div>
+                    <button class="control-btn" onclick="movePlayer('down')">▼</button>
+                    <div></div>
+                </div>
+                <button class="reset-btn" onclick="resetLevel()">🔄 Reiniciar Nível</button>
+                <button class="menu-btn" onclick="backToMenu()">🏠 Menu Principal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA FINAL -->
+    <div id="end-screen" class="screen">
+        <h2 class="end-title" id="end-title">🏆 Vitória!</h2>
+        <div class="end-stats">
+            <div>🎯 Nível concluído: <span id="end-level">1</span></div>
+            <div>👣 Movimentos totais: <span id="end-moves">0</span></div>
+            <div>💎 Cristais coletados: <span id="end-coins">0</span></div>
+            <div>🎖️ Pontuação: <span id="end-score">0</span></div>
+        </div>
+        <div class="menu-buttons">
+            <button class="menu-btn" onclick="restartGame()">🔄 Jogar Novamente</button>
+            <button class="menu-btn" onclick="backToMenu()">🏠 Menu Principal</button>
+        </div>
+    </div>
+
+    <!-- MENSAGEM -->
+    <div id="message"></div>
+       <script src="script.js"></script>
+       </body>
+</html>
